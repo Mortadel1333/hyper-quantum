@@ -1,0 +1,28 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Contracts (29 tests, fuzzed)
+        working-directory: contracts
+        run: |
+          forge install foundry-rs/forge-std --no-git
+          npm ci
+          forge test -vv
+      - name: Agent demo (local chain)
+        working-directory: cli
+        run: |
+          npm ci
+          node demo-agent.mjs
+          bash test-owner.sh
+      - name: MCP server end to end
+        working-directory: mcp
+        run: |
+          npm ci
+          npm test

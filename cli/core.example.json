@@ -1,0 +1,12 @@
+{
+  "reader": "0xHyperCoreReaderAdapter",
+  "keeper": "0xKeeperThatPlacesOrders",
+  "coreAccount": "0xYourHyperCoreAccount",
+  "coreDeposit": "0xBridgeEntryToHyperCore",
+  "maxOrderUsd": "500",
+  "maxSlippageBps": 100,
+  "maxQuoteAge": 30,
+  "maxOrdersPerWindow": 10,
+  "window": 3600,
+  "assets": [0, 1]
+}

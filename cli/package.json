@@ -1,0 +1,19 @@
+{
+  "name": "hyper-quantum",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Post-quantum vaults for trading agents on Elysium: the agent trades, only a Lamport (keccak256) signature can move funds out.",
+  "license": "MIT",
+  "scripts": {
+    "keygen": "node qv.mjs keygen",
+    "deploy": "node qv.mjs deploy",
+    "status": "node qv.mjs status",
+    "demo": "node demo.mjs",
+    "demo:agent": "node demo-agent.mjs",
+    "agent": "node agent.mjs"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
+  }
+}

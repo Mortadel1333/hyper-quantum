@@ -1,0 +1,9 @@
+{
+  "agent": "0xYourAgentAddress",
+  "router": "0xDexRouterOnElysium",
+  "pairs": [["0xWHYPE", "0xStable"], ["0xStable", "0xWHYPE"]],
+  "limits": [
+    { "token": "0xWHYPE", "maxPerTrade": "5", "dailyCap": "20" },
+    { "token": "0xStable", "maxPerTrade": "150", "dailyCap": "600" }
+  ]
+}

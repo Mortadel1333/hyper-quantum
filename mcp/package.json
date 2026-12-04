@@ -1,0 +1,22 @@
+{
+  "name": "hyper-quantum-mcp",
+  "version": "1.0.0",
+  "description": "MCP server: let an AI agent trade from a post-quantum Quantum Agent vault, inside rules it cannot break.",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "viem": "^2.58.8",
+    "zod": "^4.6.7"
+  },
+  "type": "module",
+  "bin": {
+    "quantum-agent-mcp": "server.mjs"
+  }
+}
