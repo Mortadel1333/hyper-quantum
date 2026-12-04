@@ -4,6 +4,8 @@ Post-quantum vaults for trading agents, on a DEX and on HyperCore order books. Y
 
 [![ci](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 
+**Site** [hyperquantum.fun](https://www.hyperquantum.fun) · **X** [@0xHyperQuantum](https://x.com/0xHyperQuantum) · **Token** `$HYQ` on Elysium, official contract `0x40f8AA90E50647F315749C14a9C19a6E8f3AA7f3`. Any other contract using our name is not ours.
+
 You give a trading agent (a bot, or an AI through MCP) its own key and a vault to trade from. The vault's contract enforces your rules on every trade:
 
 - **The agent's key** is an ordinary ECDSA key. It can call `agentSwap`, and `submitOrder` / `cancelOrder` for HyperCore. Each swap must:
@@ -90,6 +92,25 @@ Claude Desktop (`claude_desktop_config.json`):
 ```
 
 Without `QA_AGENT_KEY` the server is read-only. `QA_MAX_SLIPPAGE_BPS` (default 300) caps the slippage the AI may ask for.
+
+### MCP: HyperCore order tools
+
+The MCP server already ships the HyperCore tools, tested end to end against a local chain:
+
+| Tool | What the AI can do |
+| --- | --- |
+| `core_status` | Read the HyperCore rules (markets, USD cap, price band, rate limit) and the quote the vault sees |
+| `place_order` | Place a limit order; the vault checks it on-chain before it exists (`dryRun` to check only) |
+| `cancel_order` | Cancel an open order |
+| `get_order` | Follow an order: pending, filled, cancelled, rejected, with fill size and price |
+
+They work on real HyperCore books once Elysium's HyperCore upgrade is live and its official interface is wired in. Until then they run against the keeper feed used in tests.
+
+## Roadmap
+
+- **Live**: the vault (agent trades, seed withdraws), encrypted seed, 24-hour recovery, owner CLI, MCP server, web terminal, Verify page.
+- **Next**: HyperCore orders on real books, the day the Elysium upgrade ships, small amounts first.
+- **Then**: an independent audit, more markets, agent templates.
 
 ## Use it for real
 
