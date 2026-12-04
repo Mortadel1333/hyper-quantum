@@ -65,7 +65,9 @@ try {
   check('can_swap explains what blocks it', cs.j.ok === false && cs.j.blockedBy.length > 0, cs.j.blockedBy?.[0]);
   const slip = await call('swap', { tokenIn: usd, tokenOut: whype, amountIn: '10', maxSlippageBps: 4000 });
   check('operator slippage ceiling holds', slip.err && /capped/.test(slip.t));
-  const act = await call('recent_activity', { limit: 10 });
+  // anvil can answer eth_getLogs a moment before the last block is indexed: ask again briefly before failing
+  let act;
+  for (let i = 0; i < 5; i++) { act = await call('recent_activity', { limit: 10 }); if (Array.isArray(act.j) && act.j.filter((r) => r.event === 'AgentSwap').length === 2) break; await new Promise((r) => setTimeout(r, 400)); }
   check('recent_activity lists the swaps', Array.isArray(act.j) && act.j.filter((r) => r.event === 'AgentSwap').length === 2, Array.isArray(act.j) ? act.j.map((r) => r.event).join(', ') : act.t);
   // HyperCore: the owner signs order-book rules; a keeper feed publishes the BTC quote
   const feed = await deploy(F, [owner.account.address]);
