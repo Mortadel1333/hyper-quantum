@@ -57,7 +57,8 @@ try {
   check('over the per-trade limit is refused', big.err && /OverTradeLimit/.test(big.t), big.t);
   const bad = await call('swap', { tokenIn: whype, tokenOut: scam, amountIn: '1' });
   check('a pair the owner did not allow is refused', bad.err && /PairNotAllowed/.test(bad.t), bad.t);
-  await call('swap', { tokenIn: whype, tokenOut: usd, amountIn: '4' });
+  const sw2 = await call('swap', { tokenIn: whype, tokenOut: usd, amountIn: '4' });
+  check('second swap goes through', sw2.j?.done === true, sw2.t?.slice(0, 120));
   const cap = await call('swap', { tokenIn: whype, tokenOut: usd, amountIn: '4' });
   check('over the daily cap is refused', cap.err && /OverDailyCap/.test(cap.t), cap.t);
   const cs = await call('can_swap', { tokenIn: whype, tokenOut: usd, amountIn: '4' });
@@ -65,7 +66,7 @@ try {
   const slip = await call('swap', { tokenIn: usd, tokenOut: whype, amountIn: '10', maxSlippageBps: 4000 });
   check('operator slippage ceiling holds', slip.err && /capped/.test(slip.t));
   const act = await call('recent_activity', { limit: 10 });
-  check('recent_activity lists the swaps', Array.isArray(act.j) && act.j.filter((r) => r.event === 'AgentSwap').length === 2, `${act.j.length} events`);
+  check('recent_activity lists the swaps', Array.isArray(act.j) && act.j.filter((r) => r.event === 'AgentSwap').length === 2, Array.isArray(act.j) ? act.j.map((r) => r.event).join(', ') : act.t);
   // HyperCore: the owner signs order-book rules; a keeper feed publishes the BTC quote
   const feed = await deploy(F, [owner.account.address]);
   const now = BigInt((await pub.getBlock()).timestamp);
