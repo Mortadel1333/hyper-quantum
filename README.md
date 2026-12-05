@@ -106,10 +106,16 @@ The MCP server already ships the HyperCore tools, tested end to end against a lo
 
 They work on real HyperCore books once Elysium's HyperCore upgrade is live and its official interface is wired in. Until then they run against the keeper feed used in tests.
 
+### HIP-4 outcome markets (prediction markets)
+
+Hyperliquid's HIP-4 outcome contracts trade on the same HyperCore order books as spot and perps, priced as a probability between 0 and 1. The vault's order checks apply to them as they are: the owner signs which outcome markets the agent may trade, the price band around the mid, the USD cap (price × size) and the rate limit. An agent can then trade prediction markets through the same MCP tools (`core_status`, `place_order`, `cancel_order`, `get_order`) and can never withdraw.
+
+Status: supported in the vault's design and tests; live on real HIP-4 markets once Elysium's HyperCore upgrade is out and outcome markets are confirmed reachable from Elysium contracts.
+
 ## Roadmap
 
 - **Live**: the vault (agent trades, seed withdraws), encrypted seed, 24-hour recovery, owner CLI, MCP server, web terminal, Verify page.
-- **Next**: HyperCore orders on real books, the day the Elysium upgrade ships, small amounts first.
+- **Next**: HyperCore orders on real books, including HIP-4 outcome (prediction) markets, the day the Elysium upgrade ships, small amounts first.
 - **Then**: an independent audit, more markets, agent templates.
 
 ## Use it for real

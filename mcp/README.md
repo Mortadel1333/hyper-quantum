@@ -18,4 +18,4 @@ npm test      # end to end against a local chain (needs Foundry's anvil)
 
 Tools: `vault_status`, `can_swap`, `get_quote`, `swap` (with `dryRun` and a slippage guard), `core_status`, `place_order`, `cancel_order`, `get_order`, `recent_activity`, `explain_rules`. The main README shows the Claude Code and Claude Desktop setup.
 
-The HyperCore tools (`core_status`, `place_order`, `cancel_order`, `get_order`) go live on real books with Elysium's HyperCore upgrade. Until then they run against the keeper feed used in the tests.
+The HyperCore tools (`core_status`, `place_order`, `cancel_order`, `get_order`) go live on real books with Elysium's HyperCore upgrade, including HIP-4 outcome (prediction) markets. Until then they run against the keeper feed used in the tests.
